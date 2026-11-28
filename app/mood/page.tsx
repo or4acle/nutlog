@@ -1,0 +1,2 @@
+import { getSnapshot } from '@/lib/repo';
+export default async function Page(){const s=await getSnapshot();return <><h1>mood</h1>{s.moodLogs.length?s.moodLogs.map((x:any)=><div className="row" key={x.id}><span>{x.at.slice(0,10)}</span><span className="data" style={{marginLeft:'auto'}}>libido {x.libido} · energy {x.energy}</span></div>):<div className="empty">Nothing logged. Add a mood log.</div>}</>}

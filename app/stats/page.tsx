@@ -1,0 +1,1 @@
+export default function Page(){return <><h1>stats</h1><pre className="card" style={{padding:16}}>{"nutlog / monthly\n----------------\nsessions   18\nedges      42\nlongest    00:48"}</pre><button className="button">copy</button></>}

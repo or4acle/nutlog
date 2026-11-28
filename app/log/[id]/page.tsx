@@ -1,0 +1,3 @@
+import { getSnapshot } from '@/lib/repo';
+export function generateStaticParams(){return []}
+export default async function Page({params}:{params:{id:string}}){const s=await getSnapshot();const session=s.sessions.find((x:any)=>x.id===params.id);if(!session)return <div>Nothing here yet.</div>;return <><h1>Session</h1><dl><dt className="label">started</dt><dd className="data">{session.startedAt}</dd><dt className="label">how long</dt><dd className="data">{session.durationS}s</dd><dt className="label">edges held</dt><dd className="data">{session.edgesHeld}</dd><dt className="label">note</dt><dd>{session.note}</dd></dl></>}

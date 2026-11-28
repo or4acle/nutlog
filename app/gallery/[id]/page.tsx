@@ -1,0 +1,3 @@
+import { getSnapshot } from '@/lib/repo';
+export function generateStaticParams(){return []}
+export default async function Page({params}:{params:{id:string}}){const s=await getSnapshot();const item=s.media.find((m:any)=>m.id===params.id);if(!item)return <div className="empty">No clip or shot here.</div>;return <><h1>{item.title}</h1><div className="card tile" style={{maxWidth:720,backgroundImage:`url('${item.thumbPath||''}')`,backgroundSize:'cover'}}/><p className="data">{item.manualLoads+(s.sessions.filter((x:any)=>x.mediaId===item.id).length)} loads</p><button className="button accent">came to this</button></>}

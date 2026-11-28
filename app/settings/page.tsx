@@ -1,0 +1,1 @@
+export default function Page(){return <><h1>settings</h1><section className="card" style={{padding:16,marginBottom:8}}><h2>Local data</h2><p className="label">log locally</p><button className="button">publish snapshot</button></section><section className="card" style={{padding:16}}><h2>backup</h2><button className="button">json export</button></section></>}

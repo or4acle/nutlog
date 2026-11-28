@@ -1,0 +1,3 @@
+import { getSnapshot } from '@/lib/repo';
+import { lexicon } from '@/lib/lexicon';
+export default async function Page(){const s=await getSnapshot();return s.links.length?<><h1>links</h1>{s.links.slice().reverse().map((l:any)=>{const loads=s.sessions.filter((x:any)=>x.id===l.sessionId).length+l.manualLoads||0;return <a className="row" key={l.id} href={l.url} target="_blank" rel="noopener noreferrer nofollow"><span>{l.title}</span><span className="label" style={{marginLeft:12}}>{l.site}</span><span className="data" style={{marginLeft:'auto'}}>{loads} {lexicon.loads}</span></a>})}</>:<><h1>links</h1><div className="empty">{lexicon.empty.links}</div></>}
