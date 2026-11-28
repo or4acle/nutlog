@@ -1,2 +1,1 @@
-# nutlog
-Public NSFW personal log: sessions, edging, streaks, porn diet, mood, gallery, and links.
+This is the `nutlog` implementation branch. The repository is ready for scaffold changes.
